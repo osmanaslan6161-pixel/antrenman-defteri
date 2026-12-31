@@ -8,6 +8,7 @@ Kaynak `../Antrenman` klasörü. Oradaki değişiklik `npm run hazirla` ile bura
 | `npm test` | Telefon boyutunda, dış bağlantı kapalı dener |
 | `node betik/gorsel.mjs` | Mağaza görsellerini yeniler |
 | `node betik/simge.mjs` | Simge ve açılış ekranını yeniler |
+| `node betik/yayinla.mjs` | GitHub Pages bağlantısını günceller (önce `npm run hazirla`) |
 
 iPhone kısmı `kaynak/yerli.js`. `cap sync` Windows'ta bağlantı izni yüzünden durur, bulut Mac'te çalışır.
 
