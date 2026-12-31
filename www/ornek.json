@@ -1,0 +1,381 @@
+{
+ "upper-a": {
+  "ad": "Upper A",
+  "odak": "Pazartesi, itiş ve çekiş, göğüs odaklı",
+  "sira": 1,
+  "hareketler": [
+   {
+    "ad": "Nötr Barfiks",
+    "set": 3,
+    "tekrar": "8-12",
+    "alt": [
+     "Destekli Barfiks"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-a-1"
+   },
+   {
+    "ad": "Bench Press",
+    "set": 3,
+    "tekrar": "8-10",
+    "alt": [
+     "Dumbbell Chest Press"
+    ],
+    "ss": true,
+    "not": "",
+    "birim": "",
+    "id": "upper-a-2"
+   },
+   {
+    "ad": "Chest Supported Row",
+    "set": 3,
+    "tekrar": "8-10",
+    "alt": [
+     "Row Machine",
+     "Cable Row"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-a-3"
+   },
+   {
+    "ad": "Incline Dumbbell Press",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Incline Chest Press"
+    ],
+    "ss": true,
+    "not": "",
+    "birim": "",
+    "id": "upper-a-4"
+   },
+   {
+    "ad": "Lat Pulldown",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Pull-Up"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-a-5"
+   },
+   {
+    "ad": "Pec Deck Fly",
+    "set": 3,
+    "tekrar": "12-15",
+    "alt": [
+     "Cable Chest Fly"
+    ],
+    "ss": false,
+    "not": "göğüs izolasyonu",
+    "birim": "",
+    "id": "upper-a-6"
+   },
+   {
+    "ad": "Dumbbell Lateral Raise",
+    "set": 3,
+    "tekrar": "12-15",
+    "alt": [
+     "Machine Lateral Raise"
+    ],
+    "ss": false,
+    "not": "yan omuz",
+    "birim": "",
+    "id": "upper-a-7"
+   },
+   {
+    "ad": "Reverse Pec Deck",
+    "set": 3,
+    "tekrar": "15",
+    "alt": [
+     "Face Pull"
+    ],
+    "ss": false,
+    "not": "arka omuz",
+    "birim": "",
+    "id": "upper-a-8"
+   },
+   {
+    "ad": "Cable Arka Kol",
+    "set": 3,
+    "tekrar": "12-15",
+    "alt": [
+     "Rope Pushdown"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-a-9"
+   },
+   {
+    "ad": "Hammer Curl",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Barbell Curl"
+    ],
+    "ss": false,
+    "not": "ön kol",
+    "birim": "",
+    "id": "upper-a-10"
+   }
+  ]
+ },
+ "lower-a": {
+  "ad": "Lower A",
+  "odak": "Salı, ön bacak odaklı",
+  "sira": 2,
+  "hareketler": [
+   {
+    "ad": "Pendulum Squat",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Hack Squat",
+     "Goblet Squat"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "lower-a-1"
+   },
+   {
+    "ad": "Leg Press (orta-geniş)",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "lower-a-2"
+   },
+   {
+    "ad": "Leg Extension",
+    "set": 3,
+    "tekrar": "12-15",
+    "alt": [],
+    "ss": true,
+    "not": "",
+    "birim": "",
+    "id": "lower-a-3"
+   },
+   {
+    "ad": "Leg Curl",
+    "set": 3,
+    "tekrar": "12-15",
+    "alt": [
+     "Seated Leg Curl"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "lower-a-4"
+   },
+   {
+    "ad": "Standing Calf Raise",
+    "set": 3,
+    "tekrar": "15-20",
+    "alt": [],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "lower-a-5"
+   },
+   {
+    "ad": "Plank",
+    "set": 3,
+    "tekrar": "45-60",
+    "alt": [],
+    "ss": false,
+    "not": "",
+    "birim": "sn",
+    "id": "lower-a-6"
+   }
+  ]
+ },
+ "upper-b": {
+  "ad": "Upper B",
+  "odak": "Perşembe, dikey çekiş ve omuz odaklı",
+  "sira": 3,
+  "hareketler": [
+   {
+    "ad": "Pull-Up",
+    "set": 3,
+    "tekrar": "8-12",
+    "alt": [
+     "Destekli Barfiks",
+     "Lat Pulldown"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-b-1"
+   },
+   {
+    "ad": "Shoulder Press",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Dumbbell Shoulder Press"
+    ],
+    "ss": true,
+    "not": "",
+    "birim": "",
+    "id": "upper-b-2"
+   },
+   {
+    "ad": "Incline Chest Press",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Incline Dumbbell Press"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-b-3"
+   },
+   {
+    "ad": "Row Machine",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Chest Supported Row",
+     "Cable Row"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-b-4"
+   },
+   {
+    "ad": "Face Pull",
+    "set": 3,
+    "tekrar": "15",
+    "alt": [
+     "Reverse Pec Deck"
+    ],
+    "ss": false,
+    "not": "arka omuz ve omuz sağlığı",
+    "birim": "",
+    "id": "upper-b-5"
+   },
+   {
+    "ad": "Machine Lateral Raise",
+    "set": 3,
+    "tekrar": "12-15",
+    "alt": [
+     "Dumbbell Lateral Raise"
+    ],
+    "ss": false,
+    "not": "yan omuz",
+    "birim": "",
+    "id": "upper-b-6"
+   },
+   {
+    "ad": "Overhead Cable Extension",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Rope Pushdown"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-b-7"
+   },
+   {
+    "ad": "Incline Dumbbell Curl",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Barbell Curl"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "upper-b-8"
+   }
+  ]
+ },
+ "lower-b": {
+  "ad": "Lower B",
+  "odak": "Cuma, kalça ve arka bacak odaklı",
+  "sira": 4,
+  "hareketler": [
+   {
+    "ad": "Hip Thrust",
+    "set": 4,
+    "tekrar": "8-10",
+    "alt": [
+     "Glute Bridge"
+    ],
+    "ss": false,
+    "not": "ağır",
+    "birim": "",
+    "id": "lower-b-1"
+   },
+   {
+    "ad": "Romanian Deadlift",
+    "set": 3,
+    "tekrar": "10-12",
+    "alt": [
+     "Dumbbell Romanian Deadlift",
+     "Good Morning"
+    ],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "lower-b-2"
+   },
+   {
+    "ad": "Leg Press (dar, aşağıda)",
+    "set": 3,
+    "tekrar": "12",
+    "alt": [],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "lower-b-3"
+   },
+   {
+    "ad": "Seated Leg Curl",
+    "set": 3,
+    "tekrar": "12-15",
+    "alt": [
+     "Leg Curl"
+    ],
+    "ss": false,
+    "not": "2 set de yeterli",
+    "birim": "",
+    "id": "lower-b-4"
+   },
+   {
+    "ad": "Standing Calf Raise",
+    "set": 3,
+    "tekrar": "15-20",
+    "alt": [],
+    "ss": false,
+    "not": "",
+    "birim": "",
+    "id": "lower-b-5"
+   },
+   {
+    "ad": "Plank",
+    "set": 3,
+    "tekrar": "45-60",
+    "alt": [],
+    "ss": false,
+    "not": "",
+    "birim": "sn",
+    "id": "lower-b-6"
+   }
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+# iPhone paketini derler, sanal iPhone'da açar, ekran görüntüsü alır. Apple üyeliği gerekmez.
+name: Derle
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: derle, cancel-in-progress: true }
+jobs:
+  derle:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Derle
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build 2>&1 | tee derleme.txt | grep -E "error:|warning: .*App/|BUILD" || { grep -n "error" derleme.txt | head -40; exit 1; }
+      - name: Sanal iPhone'da aç
+        run: |
+          APP=build/Build/Products/Release-iphonesimulator/App.app
+          plutil -p "$APP/PrivacyInfo.xcprivacy"; test -f "$APP/public/sporcu/govde.json"; ls "$APP"
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" "$APP"; xcrun simctl launch "$ID" com.antrenmandefteri.app
+          sleep 20; xcrun simctl io "$ID" screenshot ekran.png
+          xcrun simctl spawn "$ID" launchctl list | grep antrenman
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sonuc, path: "ekran.png\nderleme.txt", retention-days: 7 }

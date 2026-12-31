@@ -1,0 +1,8 @@
+{
+  "appId": "com.antrenmandefteri.app",
+  "appName": "Antrenman",
+  "webDir": "www",
+  "backgroundColor": "#0c2f9e",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" },
+  "plugins": { "LocalNotifications": { "presentationOptions": [] } }
+}

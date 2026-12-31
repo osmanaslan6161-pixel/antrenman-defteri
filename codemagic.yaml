@@ -1,0 +1,30 @@
+# www klasörü hazır gelir, bulutta yalnızca iPhone paketi yapılır.
+workflows:
+  deneme:
+    name: Derleme denemesi (Apple üyeliği gerekmez)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment: { node: 24, xcode: latest }
+    scripts:
+      - npm ci
+      - npx cap sync ios
+      - xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+    artifacts: [build/Build/Products/Debug-iphonesimulator/App.app]
+  testflight:
+    name: TestFlight'a gönder
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations: { app_store_connect: Antrenman }   # Codemagic'te anahtara verilecek ad
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing: { distribution_type: app_store, bundle_identifier: com.antrenmandefteri.app }
+    scripts:
+      - npm ci
+      - npx cap sync ios
+      - cd ios/App && agvtool new-version -all $PROJECT_BUILD_NUMBER
+      - xcode-project use-profiles --project ios/App/App.xcodeproj
+      - xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts: [build/ios/ipa/*.ipa]
+    publishing:
+      app_store_connect: { auth: integration, submit_to_testflight: false, submit_to_app_store: false }

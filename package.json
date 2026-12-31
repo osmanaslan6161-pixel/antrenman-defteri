@@ -1,0 +1,28 @@
+{
+  "name": "antrenman-defteri-ios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hazirla": "node betik/hazirla.mjs",
+    "ios": "node betik/hazirla.mjs && cap sync ios",
+    "test": "node betik/hazirla.mjs && node betik/dene.mjs"
+  },
+  "dependencies": {
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-condensed": "^6.0.2",
+    "three": "^0.158.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2"
+  }
+}
