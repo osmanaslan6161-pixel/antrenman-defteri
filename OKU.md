@@ -13,7 +13,7 @@ iPhone kısmı `kaynak/yerli.js`. `cap sync` Windows'ta bağlantı izni yüzünd
 
 ## Mağazaya giden yol
 1. Klasörü özel bir GitHub deposuna gönder. `Derle` işi (`.github/workflows/derle.yml`) kendiliğinden çalışır.
-2. İşin sonucundaki `ekran.png` sanal iPhone görüntüsüdür. Apple üyeliği istemez. TestFlight aşamasında Codemagic ya da aynı GitHub işi kullanılır.
+2. İşin sonucundaki `ekran1-4.png` sanal iPhone görüntüsüdür. Apple üyeliği istemez. TestFlight aşamasında Codemagic ya da aynı GitHub işi kullanılır.
 3. Apple Developer Program üyeliğini al (kullanıcı).
 4. App Store Connect'te uygulama kaydını aç. Kimlik: `com.antrenmandefteri.app`. İlk yüklemeden sonra değişmez.
 5. App Store Connect anahtarını Codemagic'e `Antrenman` adıyla ekle (kullanıcı), sertifika ve profili oluştur.
