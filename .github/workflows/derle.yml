@@ -1,7 +1,7 @@
 # iPhone paketini derler, sanal iPhone'da açar, ekran görüntüsü alır. Apple üyeliği gerekmez.
 name: Derle
 on: { push: { branches: [main] }, workflow_dispatch: {} }
-permissions: { contents: read }
+permissions: { contents: write } # yalnızca goruntuler dalı için
 concurrency: { group: derle, cancel-in-progress: true }
 jobs:
   derle:
@@ -28,15 +28,22 @@ jobs:
           xcrun simctl boot "$ID"; sinir 240 xcrun simctl bootstatus "$ID" -b
           open -a Simulator --args -CurrentDeviceUDID "$ID" || true; sleep 15
           xcrun simctl status_bar "$ID" override --time 09:41 || true
-          sinir 30 xcrun simctl io "$ID" screenshot bos.png || echo "boş ekran alınamadı"
+          true
           sinir 120 xcrun simctl install "$ID" "$APP"; sinir 60 xcrun simctl launch "$ID" com.antrenmandefteri.app
-          for n in 1 2 3 4; do sleep 12; sinir 40 xcrun simctl io "$ID" screenshot "ekran$n.png" && echo "ekran $n tamam" || echo "ekran $n alınamadı"; done
-          sinir 20 screencapture -x masaustu.png || true
-          K=$(sinir 30 xcrun simctl get_app_container "$ID" com.antrenmandefteri.app data) && find "$K/Documents" "$K/Library" -maxdepth 3 | head -40 || true
-          sinir 60 xcrun simctl spawn "$ID" log show --last 3m --style compact --predicate 'process == "App"' > gunluk.txt || true
-          grep -iE "error|exception|⚡" gunluk.txt | head -40 || true
-          sinir 30 xcrun simctl spawn "$ID" launchctl list | grep antrenman
-          ls ekran*.png
-      - uses: actions/upload-artifact@v4
+          mkdir -p sonuc; bos=$(xcrun simctl get_app_container "$ID" com.antrenmandefteri.app data)/Documents
+          cek() { for n in 1 2 3 4 5; do sleep 10; sinir 45 xcrun simctl io "$ID" screenshot --type=jpeg "sonuc/$1.jpg" >/dev/null 2>&1 && { echo "$1 tamam"; return 0; }; done; echo "$1 alınamadı"; }
+          sleep 15; cek 1-ilk-acilis
+          # örnek kayıtla ikinci açılış: telefondaki dosyadan geri yükleme de denenmiş olur
+          sinir 30 xcrun simctl terminate "$ID" com.antrenmandefteri.app || true
+          node -e 'const f=require("fs");f.writeFileSync(process.argv[1]+"/kayit-0.json",JSON.stringify({no:50,veri:{"ant.S":JSON.stringify({program:JSON.parse(f.readFileSync("www/ornek.json","utf8")),antrenman:{},agri:{},plan:{}})}}))' "$bos"
+          sinir 60 xcrun simctl launch "$ID" com.antrenmandefteri.app; sleep 25; cek 2-ana-ekran
+          sinir 30 xcrun simctl spawn "$ID" launchctl list | grep antrenman && echo "uygulama hâlâ açık"
+          xcrun simctl shutdown "$ID" || true
+          ls sonuc/2-ana-ekran.jpg
+      - name: Görüntüleri goruntuler dalına koy
         if: always()
-        with: { name: sonuc, path: "*.png\nderleme.txt\ngunluk.txt", retention-days: 7 }
+        timeout-minutes: 3
+        run: |
+          cd sonuc && git init -q -b goruntuler && git add -A
+          git -c user.name=derle -c user.email=derle@users.noreply.github.com commit -qm "Sanal iPhone görüntüleri"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" goruntuler
